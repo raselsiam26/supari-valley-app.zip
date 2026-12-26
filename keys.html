@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><h3>VAPID key</h3><button id="b">Key বানান</button><pre id="o" style="white-space:pre-wrap;word-break:break-all"></pre><script>
+const u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+b.onclick=async()=>{const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']);o.textContent='Public:\n'+u(await crypto.subtle.exportKey('raw',k.publicKey))+'\n\nPrivate (গোপন রাখুন):\n'+(await crypto.subtle.exportKey('jwk',k.privateKey)).d};
+</script>
