@@ -34,3 +34,6 @@ Add New > Project > repository বেছে নিন > Framework: Other > Deplo
 4. Edge Function Secrets: `VAPID_PUBLIC`, `VAPID_PRIVATE`, `VAPID_SUBJECT` (mailto:আপনার ইমেইল), `WEBHOOK_SECRET` (নিজের বানানো লম্বা গোপন শব্দ)।
 5. Database > Webhooks: table `orders`, event Insert, POST করুন function-এর URL-এ, header `x-secret` = WEBHOOK_SECRET।
 6. ফোনের Chrome-এ সাইট খুলে `/#staff`-এ লগইন, মেনু থেকে "Add to Home screen/Install app"। তারপর অর্ডার ট্যাবে নোটিফিকেশন চালু করুন।
+
+## আপনার মেনু
+`supabase.sql` (বা `update.sql`) চালানোর পর `menu.sql` একবার চালান। `menu-*.jpg` ছবিগুলোও GitHub-এ আপলোড করুন। `config.js` না থাকলে `config.example.js`-এর নাম বদলে `config.js` করুন।

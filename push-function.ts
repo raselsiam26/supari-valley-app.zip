@@ -8,7 +8,7 @@ Deno.serve(async (req) => {
   webpush.setVapidDetails(env('VAPID_SUBJECT'), env('VAPID_PUBLIC'), env('VAPID_PRIVATE'));
   const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'));
   const { data } = await db.from('push_subs').select();
-  const body = `নতুন অর্ডার: ${record.customer}${record.table_no ? ' (টেবিল ' + record.table_no + ')' : ''}, ৳${record.total}`;
+  const body = `টোকেন ${record.no}: ${record.customer}${record.table_no ? ' (টেবিল ' + record.table_no + ')' : ''}, ৳${record.total}`;
   await Promise.all((data ?? []).map((s) => webpush.sendNotification(s.sub, JSON.stringify({ body })).catch(async (e) => {
     if (e.statusCode === 404 || e.statusCode === 410) await db.from('push_subs').delete().eq('endpoint', s.endpoint);
   })));

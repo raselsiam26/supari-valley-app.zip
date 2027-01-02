@@ -78,3 +78,8 @@ summary{cursor:pointer;font-weight:600;font-size:1.15rem;min-height:30px}details
 .code{text-align:center}.code strong{display:block;font:800 2.6rem 'Baloo Da 2',sans-serif;letter-spacing:8px;color:var(--nut)}.call{color:var(--leaf);font-weight:600;margin-left:8px}
 body.kb #bar,body.kb nav{display:none}
 input[type=checkbox]{width:22px;min-height:22px;vertical-align:middle}.danger{background:#a61b1b}
+.item .pic{aspect-ratio:1}.thumb{width:64px;height:64px}.token b{font:800 2rem 'Baloo Da 2',sans-serif;color:var(--nut);margin-left:4px}
+.sheet>div{display:grid;gap:10px;text-align:center}.sheet h3{font-size:1.8rem}
+.disc{display:grid;grid-template-columns:1fr 140px;gap:8px}.paynow{margin:6px 0 12px;font-size:1.15rem}.paynow b{color:var(--nut);font-size:1.35rem}
+.maker{text-align:center;margin:32px 16px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute)}.maker img{width:96px;height:96px;border-radius:50%;border:3px solid var(--leaf);display:block;margin:0 auto 8px}.maker b{display:block;color:var(--ink);font-size:1.3rem}.maker a{display:inline-block;margin-top:10px;padding:10px 22px;border-radius:30px;background:#1877f2;color:#fff;text-decoration:none;font-weight:600}
+.maker a{margin-left:4px;margin-right:4px}.maker .ig{background:#c13584}.maker .tel{background:var(--leaf)}.item.off{opacity:.55}.item.off .pic{filter:grayscale(1)}

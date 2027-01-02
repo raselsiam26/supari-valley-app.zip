@@ -34,7 +34,7 @@ begin
   perform pg_advisory_xact_lock(1001);
   if (select count(*) from orders where status='new')>=20 then raise exception 'একটু পরে আবার চেষ্টা করুন'; end if;
   for r in select * from jsonb_to_recordset(p_items) as x(id bigint,qty int) loop
-    select * into m from menu where id=r.id and active;
+    select * into m from menu where id=r.id and active and price>0;
     if not found or r.qty is null or r.qty not between 1 and 20 then raise exception 'খাবারটি এখন পাওয়া যাচ্ছে না'; end if;
     v_c:=coalesce((select cost from item_costs where menu_id=m.id),0);
     v_cost:=v_cost+v_c*r.qty;
@@ -73,7 +73,7 @@ begin
   perform pg_advisory_xact_lock(1001);
   if (select count(*) from orders where status='new')>=20 then raise exception 'একটু পরে আবার চেষ্টা করুন'; end if;
   for r in select * from jsonb_to_recordset(p_items) as x(id bigint,qty int) loop
-    select * into m from menu where id=r.id and active;
+    select * into m from menu where id=r.id and active and price>0;
     if not found or r.qty is null or r.qty not between 1 and 20 then raise exception 'খাবারটি এখন পাওয়া যাচ্ছে না'; end if;
     v_c:=coalesce((select cost from item_costs where menu_id=m.id),0);
     v_cost:=v_cost+v_c*r.qty;
@@ -112,7 +112,7 @@ begin
   perform pg_advisory_xact_lock(1001);
   if (select count(*) from orders where status='new')>=20 then raise exception 'একটু পরে আবার চেষ্টা করুন'; end if;
   for r in select * from jsonb_to_recordset(p_items) as x(id bigint,qty int) loop
-    select * into m from menu where id=r.id and active;
+    select * into m from menu where id=r.id and active and price>0;
     if not found or r.qty is null or r.qty not between 1 and 20 then raise exception 'খাবারটি এখন পাওয়া যাচ্ছে না'; end if;
     v_c:=coalesce((select cost from item_costs where menu_id=m.id),0);
     v_cost:=v_cost+v_c*r.qty;
@@ -124,3 +124,21 @@ begin
   return json_build_object('id',v_id,'no',v_no);
 end $$;
 grant execute on function place_order(jsonb,text,text,text,text,text) to anon,authenticated;
+
+create table if not exists app_settings(id int primary key default 1 check(id=1),need_code boolean not null default true);
+insert into app_settings(id) values(1) on conflict do nothing;
+alter table app_settings enable row level security;
+drop policy if exists see_settings on app_settings;
+create policy see_settings on app_settings for select using(true);
+drop policy if exists staff_settings on app_settings;
+create policy staff_settings on app_settings for update to authenticated using(is_staff()) with check(is_staff());
+grant select on app_settings to anon,authenticated;
+grant update on app_settings to authenticated;
+drop policy if exists see_menu on menu;
+create policy see_menu on menu for select using(true);
+do $p$ declare d text; begin
+  d:=pg_get_functiondef('place_order(jsonb,text,text,text,text,text)'::regprocedure);
+  if position('app_settings' in d)=0 then
+    execute replace(d,'if not exists(select 1 from daily_code','if (select need_code from app_settings) and not exists(select 1 from daily_code');
+  end if;
+end $p$;
