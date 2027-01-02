@@ -1,3 +1,2 @@
-// Supabase > Project Settings > API থেকে নিজের দুটো মান বসান।
-// শুধু publishable (বা anon) key দিন। secret / service_role key কখনো না।
-window.CONFIG={url:'https://YOUR-PROJECT.supabase.co',key:'YOUR-PUBLISHABLE-KEY',vapid:''};
+window.SUPABASE_URL = 'https://bxvluqjeppbzjtwlqiik.supabase.co';
+window.SUPABASE_ANON_KEY = 'sb_publishable_XMw6kOcxKgFsLhUlypwLPg_9DAE1HmW';
